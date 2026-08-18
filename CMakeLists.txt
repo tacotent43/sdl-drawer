@@ -15,10 +15,6 @@ FetchContent_MakeAvailable(SDL3)
 include_directories(${CMAKE_SOURCE_DIR})
 
 add_subdirectory(random)
-add_subdirectory(renderer)
-add_subdirectory(utils)
 
 add_executable(sdl_rnd main.cpp)
-target_link_libraries(random PRIVATE utils)
-target_link_libraries(renderer PRIVATE utils)
-target_link_libraries(sdl_rnd PRIVATE random renderer SDL3::SDL3)
+target_link_libraries(sdl_rnd PRIVATE random SDL3::SDL3)
